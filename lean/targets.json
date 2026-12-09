@@ -24,6 +24,30 @@
           "value": "这个等式询问实现转移概率的酉矩阵能否总是具有相同的循环对称性。若等式在某个维数成立，定理 20 的谱界在该维数就可从双循环酉随机矩阵推广至全部循环酉随机矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton order d = 1 is included and has the unique unistochastic matrix [1]. The article uses positive matrix orders. The adapter handles the empty order separately when comparing to the upstream all-natural claim.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition is equality of C_d ∩ U_d and C_d² in each positive order. The substantive direction is existence of a circulant complex unitary with all squared moduli equal to B.",
+          "correspondence": "Equation (7) gives M(i,j)=M(i−j,0) on setting the column to 0 and the shift to −j. Conversely a function of i−j satisfies (7). Squaring moduli preserves this dependence, giving C_d² ⊆ C_d ∩ U_d. The opposite inclusion is precisely the paper's lifting assertion, and the equality of moduli in § V is equivalent to equality of squared moduli.",
+          "definitions": "For Fin d row and column indices, Matrix.circulant v has entry v(i−j). The unistochastic set is the image of complex square unitaries under entrywise squared norms. The doubly circulant set restricts that image to circulant unitaries.",
+          "hypotheses": "The order is any positive integer d. Membership in the left side means a real matrix B is circulant and has at least one arbitrary complex unitary realization, with equality at every entry. The squared moduli already supply the nonnegativity and row and column sums of Definition 1.",
+          "reviewer": "site-review-jeFBu3mLoaqgaT5U5VeY2cIypCPdH1mll5_D_-QRrkw",
+          "scope": "The target preserves the universal conjecture. Lemma 18 provides d ≤ 4, and the pinned TrureTuring theorem supplies a counterexample at d = 10. Bracelet sufficiency, multiplication closure and star-shapedness have their own propositions.",
+          "source_statement": "Conjecture 19 in § IV.B of arXiv:2101.11288v1, p. 11, says that C_d ∩ U_d and C_d² coincide for all d. Definitions 4–6 and equation (7) specify the three sets. The first question in § V, p. 13, restates the lifting question beyond Lemma 18."
+        },
+        "dependencies": "Definitions 1 and 4–6, equation (7), Lemma 18 and Conjecture 19 in the 2021 preprint. The Lean target uses Mathlib's circulant matrix, unitary group and complex norm. The pinned upstream theorem is later evidence for the answer.",
+        "domains": "The dimension is a positive natural number. Matrices have real entries and square shape; realizing matrices have complex entries, with both indices in Fin d. The paper's one-based indexing and the zero-based Lean indexing differ by a uniform cyclic reindexing.",
+        "evidence": {
+          "audit_sha256": "eb8f8ae7423a15e1a0b1fddddfb502d082db33843302207419f79e962989dc7f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9981aa9ac151730af00eef528f81d7fe2cffb52dc0544453a0a9a12d6c83a7d"
+        },
+        "nonvacuity": "In every positive order the identity belongs to both sets, with generator v(0) = 1 and v(k) = 0 for k ≠ 0. The dimension-ten instance is a circulant squared-modulus matrix of a real orthogonal matrix, and its support gives incompatible equations for the phases of any circulant lift.",
+        "preparer": "site-publication-4d65aaf1a00d238fdad332055a93d7c6c274cdce",
+        "reviewer": "site-review-jeFBu3mLoaqgaT5U5VeY2cIypCPdH1mll5_D_-QRrkw",
+        "source_sha256": "88a1115790663c9146c4c0ee6da60238ec7b981aa7e829c1b81d399e56c380aa",
+        "target_digest": "4f9ece77623f2f65ff7e291e26c2d3acb2f6358f7f7ae6827c59053335b31587"
+      },
       "source": {
         "authors": [
           "Grzegorz Rajchel-Mieldzioć",
@@ -37,7 +61,7 @@
         "revision": "4d65aaf1a00d238fdad332055a93d7c6c274cdce",
         "sha256": "88a1115790663c9146c4c0ee6da60238ec7b981aa7e829c1b81d399e56c380aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4f9ece77623f2f65ff7e291e26c2d3acb2f6358f7f7ae6827c59053335b31587"
     }
   }
