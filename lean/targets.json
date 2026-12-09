@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-022631-3A19-CirculantUnitaryLiftConjecture19",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $d$, let $C_d$ be the set of real $d\\times d$ circulant matrices and $U_d$ the set of unistochastic matrices of order $d$. A matrix $B$ belongs to $U_d$ if there is a complex unitary matrix $U$ with $B_{jk}=|U_{jk}|^2$ for all $j,k$. Let $C_d^2$ be the set of doubly circulant unistochastic matrices, obtained by requiring a circulant complex unitary realization $V$.\n\nDoes the equality\n$$\nC_d\\cap U_d=C_d^2\n$$\nhold for every $d$? Equivalently, does every $B\\in C_d\\cap U_d$ admit a circulant complex unitary $V$ with $B_{jk}=|V_{jk}|^2$ for all $j,k$?",
+          "title": "Rajchel-Mieldzioć et al., Conjecture 19 on circulant unitary lifts",
+          "value": "The equality asks whether cyclic symmetry of the transition probabilities can always be imposed on a realizing unitary. An affirmative answer in a fixed dimension would extend Theorem 20’s spectral bound in that dimension from doubly circulant matrices to all circulant unistochastic matrices."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，记 $C_d$ 为 $d\\times d$ 实循环矩阵的集合，$U_d$ 为 $d$ 阶酉随机矩阵的集合。若存在复酉矩阵 $U$，使得对所有 $j,k$ 都有 $B_{jk}=|U_{jk}|^2$，则 $B\\in U_d$。记 $C_d^2$ 为双循环酉随机矩阵的集合，即能由循环复酉矩阵 $V$ 实现的酉随机矩阵。\n\n对每个 $d$，是否都有\n$$\nC_d\\cap U_d=C_d^2\n$$\n成立？等价地，每个 $B\\in C_d\\cap U_d$ 是否都存在循环复酉矩阵 $V$，使得对所有 $j,k$ 都有 $B_{jk}=|V_{jk}|^2$？",
+          "title": "Rajchel-Mieldzioć 等人的猜想 19（循环酉实现）",
+          "value": "这个等式询问实现转移概率的酉矩阵能否总是具有相同的循环对称性。若等式在某个维数成立，定理 20 的谱界在该维数就可从双循环酉随机矩阵推广至全部循环酉随机矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Grzegorz Rajchel-Mieldzioć",
+          "Kamil Korzekwa",
+          "Zbigniew Puchała",
+          "Karol Życzkowski"
+        ],
+        "locator": "Section IV.B, p. 11, Conjecture 19 and Lemma 18. Definitions 4–6 on pp. 3–4 and equation (7) fix the sets. Section V, p. 13, restates the question beyond the proved range.",
+        "path": "README.md",
+        "prior_credit": "Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski prove the equality for d ≤ 4 in Lemma 18 and ask for all dimensions in Conjecture 19. TrureTuring refutes the universal conjecture with a counterexample at d = 10 in the pinned Lean declaration. The dossier gives a written counterexample family for every even d ≥ 10 with α, β > 0 and α² + 4β² = 1. Its finite calculation checks orthogonality, squared entries and support overlaps for even d = 10, 12, …, 30 at α = 3/5 and β = 2/5. The cited results bound the first failure between 5 and 10 inclusive.",
+        "revision": "4d65aaf1a00d238fdad332055a93d7c6c274cdce",
+        "sha256": "88a1115790663c9146c4c0ee6da60238ec7b981aa7e829c1b81d399e56c380aa"
+      },
+      "state": "preparing",
+      "target_digest": "4f9ece77623f2f65ff7e291e26c2d3acb2f6358f7f7ae6827c59053335b31587"
+    }
+  }
 }
