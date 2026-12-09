@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a matrix $M$, circulant means $M_{j+\\ell,k}=M_{j,k-\\ell}$ for all $j,k,\\ell$, with indices modulo $d$.",
+      "id": "circulant",
+      "lean_fragment": "{B | ∃ v : Fin d → ℝ, B = Matrix.circulant v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $B$ belongs to $U_d$ if there is a complex unitary matrix $U$ with $B_{jk}=|U_{jk}|^2$ for all $j,k$.",
+      "id": "unistochastic",
+      "lean_fragment": "{B | ∃ U ∈ Matrix.unitaryGroup (Fin d) ℂ, B = conjecture19SquaredModuli U}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_d^2$ be the set of doubly circulant unistochastic matrices, obtained by requiring a circulant complex unitary realization $V$.",
+      "id": "doubly-circulant",
+      "lean_fragment": "{B | ∃ z : Fin d → ℂ, Matrix.circulant z ∈ Matrix.unitaryGroup (Fin d) ℂ ∧\n    B = conjecture19SquaredModuli (Matrix.circulant z)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the equality\n$$\nC_d\\cap U_d=C_d^2\n$$\nhold for every $d$?",
+      "id": "all-orders-equality",
+      "lean_fragment": "∀ d : ℕ, 0 < d →\n    conjecture19Circulant d ∩ conjecture19Unistochastic d = conjecture19DoublyCirculant d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d65aaf1a00d238fdad332055a93d7c6c274cdce",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the equality of the two real matrix sets in every positive order and requires matching squared moduli at every entry. Lemma 18 gives the equality in orders up to four.",
+      "credit": "Grzegorz Rajchel-Mieldzioć, Kamil Korzekwa, Zbigniew Puchała and Karol Życzkowski posed Conjecture 19 in arXiv:2101.11288v1 (2021), § IV.B, p. 11. The fixed TrureTuring declaration refutes it at order ten.",
+      "motivation": "Circulant transition probabilities describe a translation-invariant matrix. Conjecture 19 asks whether the realizing unitary can always be chosen with the same symmetry.",
+      "statement": "For each positive integer $d$, let $C_d$ be the set of real $d\\times d$ circulant matrices and $U_d$ the set of unistochastic matrices of order $d$. A matrix $B$ belongs to $U_d$ if there is a complex unitary matrix $U$ with $B_{jk}=|U_{jk}|^2$ for all $j,k$. Let $C_d^2$ be the set of doubly circulant unistochastic matrices, obtained by requiring a circulant complex unitary realization $V$.\n\nDoes the equality\n$$\nC_d\\cap U_d=C_d^2\n$$\nhold for every $d$? Equivalently, does every $B\\in C_d\\cap U_d$ admit a circulant complex unitary $V$ with $B_{jk}=|V_{jk}|^2$ for all $j,k$?",
+      "title": "Rajchel-Mieldzioć et al., Conjecture 19 on circulant unitary lifts"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题对每个正整数阶数断言两个实矩阵集合相等，要求实现矩阵的逐项模平方全部相符。原文引理 18 证明了四阶及以下的等式。",
+      "credit": "Grzegorz Rajchel-Mieldzioć、Kamil Korzekwa、Zbigniew Puchała 和 Karol Życzkowski 在 2021 年 arXiv:2101.11288v1 第 IV.B 节第 11 页提出猜想 19。固定版本的 TrureTuring 声明给出十阶反例。",
+      "motivation": "循环转移概率具有平移对称性。猜想 19 问实现这些概率的酉矩阵能否总取为具有同样对称性的循环酉矩阵。",
+      "statement": "对每个正整数 $d$，记 $C_d$ 为 $d\\times d$ 实循环矩阵的集合，$U_d$ 为 $d$ 阶酉随机矩阵的集合。若存在复酉矩阵 $U$，使得对所有 $j,k$ 都有 $B_{jk}=|U_{jk}|^2$，则 $B\\in U_d$。记 $C_d^2$ 为双循环酉随机矩阵的集合，即能由循环复酉矩阵 $V$ 实现的酉随机矩阵。\n\n对每个 $d$，是否都有\n$$\nC_d\\cap U_d=C_d^2\n$$\n成立？等价地，每个 $B\\in C_d\\cap U_d$ 是否都存在循环复酉矩阵 $V$，使得对所有 $j,k$ 都有 $B_{jk}=|V_{jk}|^2$？",
+      "title": "Rajchel-Mieldzioć 等人的猜想 19（循环酉实现）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-022631-3A19-CirculantUnitaryLiftConjecture19",
+  "review_scope": {
+    "boundary_cases": "The singleton order d = 1 is included and has the unique unistochastic matrix [1]. The article uses positive matrix orders. The adapter handles the empty order separately when comparing to the upstream all-natural claim.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition is equality of C_d ∩ U_d and C_d² in each positive order. The substantive direction is existence of a circulant complex unitary with all squared moduli equal to B.",
+      "correspondence": "Equation (7) gives M(i,j)=M(i−j,0) on setting the column to 0 and the shift to −j. Conversely a function of i−j satisfies (7). Squaring moduli preserves this dependence, giving C_d² ⊆ C_d ∩ U_d. The opposite inclusion is precisely the paper's lifting assertion, and the equality of moduli in § V is equivalent to equality of squared moduli.",
+      "definitions": "For Fin d row and column indices, Matrix.circulant v has entry v(i−j). The unistochastic set is the image of complex square unitaries under entrywise squared norms. The doubly circulant set restricts that image to circulant unitaries.",
+      "hypotheses": "The order is any positive integer d. Membership in the left side means a real matrix B is circulant and has at least one arbitrary complex unitary realization, with equality at every entry. The squared moduli already supply the nonnegativity and row and column sums of Definition 1.",
+      "reviewer": "site-review-jeFBu3mLoaqgaT5U5VeY2cIypCPdH1mll5_D_-QRrkw",
+      "scope": "The target preserves the universal conjecture. Lemma 18 provides d ≤ 4, and the pinned TrureTuring theorem supplies a counterexample at d = 10. Bracelet sufficiency, multiplication closure and star-shapedness have their own propositions.",
+      "source_statement": "Conjecture 19 in § IV.B of arXiv:2101.11288v1, p. 11, says that C_d ∩ U_d and C_d² coincide for all d. Definitions 4–6 and equation (7) specify the three sets. The first question in § V, p. 13, restates the lifting question beyond Lemma 18."
+    },
+    "dependencies": "Definitions 1 and 4–6, equation (7), Lemma 18 and Conjecture 19 in the 2021 preprint. The Lean target uses Mathlib's circulant matrix, unitary group and complex norm. The pinned upstream theorem is later evidence for the answer.",
+    "domains": "The dimension is a positive natural number. Matrices have real entries and square shape; realizing matrices have complex entries, with both indices in Fin d. The paper's one-based indexing and the zero-based Lean indexing differ by a uniform cyclic reindexing.",
+    "nonvacuity": "In every positive order the identity belongs to both sets, with generator v(0) = 1 and v(k) = 0 for k ≠ 0. The dimension-ten instance is a circulant squared-modulus matrix of a real orthogonal matrix, and its support gives incompatible equations for the phases of any circulant lift.",
+    "preparer": "site-publication-4d65aaf1a00d238fdad332055a93d7c6c274cdce",
+    "reviewer": "site-review-jeFBu3mLoaqgaT5U5VeY2cIypCPdH1mll5_D_-QRrkw",
+    "source_sha256": "88a1115790663c9146c4c0ee6da60238ec7b981aa7e829c1b81d399e56c380aa",
+    "target_digest": "4f9ece77623f2f65ff7e291e26c2d3acb2f6358f7f7ae6827c59053335b31587"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Grzegorz Rajchel-Mieldzioć",
+      "Kamil Korzekwa",
+      "Zbigniew Puchała",
+      "Karol Życzkowski"
+    ],
+    "locator": "Section IV.B, p. 11, Conjecture 19 and Lemma 18. Definitions 4–6 on pp. 3–4 and equation (7) fix the sets. Section V, p. 13, restates the question beyond the proved range.",
+    "path": "README.md",
+    "prior_credit": "Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski prove the equality for d ≤ 4 in Lemma 18 and ask for all dimensions in Conjecture 19. TrureTuring refutes the universal conjecture with a counterexample at d = 10 in the pinned Lean declaration. The dossier gives a written counterexample family for every even d ≥ 10 with α, β > 0 and α² + 4β² = 1. Its finite calculation checks orthogonality, squared entries and support overlaps for even d = 10, 12, …, 30 at α = 3/5 and β = 2/5. The cited results bound the first failure between 5 and 10 inclusive.",
+    "revision": "4d65aaf1a00d238fdad332055a93d7c6c274cdce",
+    "sha256": "88a1115790663c9146c4c0ee6da60238ec7b981aa7e829c1b81d399e56c380aa"
+  },
+  "source_digest": "88a1115790663c9146c4c0ee6da60238ec7b981aa7e829c1b81d399e56c380aa",
+  "sources": {
+    "README.md": {
+      "sha256": "88a1115790663c9146c4c0ee6da60238ec7b981aa7e829c1b81d399e56c380aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Circulant\nimport Mathlib.LinearAlgebra.UnitaryGroup\n\n/-- Entrywise squared moduli of a complex matrix. -/\nnoncomputable def conjecture19SquaredModuli {d : ℕ}\n    (U : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℝ :=\n  Matrix.of fun i j => ‖U i j‖ ^ 2\n\ndef conjecture19Circulant (d : ℕ) : Set (Matrix (Fin d) (Fin d) ℝ) :=\n  {B | ∃ v : Fin d → ℝ, B = Matrix.circulant v}\n\ndef conjecture19Unistochastic (d : ℕ) : Set (Matrix (Fin d) (Fin d) ℝ) :=\n  {B | ∃ U ∈ Matrix.unitaryGroup (Fin d) ℂ, B = conjecture19SquaredModuli U}\n\ndef conjecture19DoublyCirculant (d : ℕ) : Set (Matrix (Fin d) (Fin d) ℝ) :=\n  {B | ∃ z : Fin d → ℂ, Matrix.circulant z ∈ Matrix.unitaryGroup (Fin d) ℂ ∧\n    B = conjecture19SquaredModuli (Matrix.circulant z)}\n\n/-- Conjecture 19 of Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    conjecture19Circulant d ∩ conjecture19Unistochastic d = conjecture19DoublyCirculant d\n",
+    "state": "preparing",
+    "target_digest": "4f9ece77623f2f65ff7e291e26c2d3acb2f6358f7f7ae6827c59053335b31587"
+  },
+  "target_id": "proposition"
+}

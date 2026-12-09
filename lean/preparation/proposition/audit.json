@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For d = 1 the cyclic index group has one element, and every matrix is circulant.",
+      "clause": "circulant",
+      "conclusion": "The existential generator is equivalent to the manuscript's modular shift identity in both directions.",
+      "definitions": "Mathlib's Matrix.circulant_apply gives v(i−j). The first column is v, as obtained by taking the reference column to be zero in (7).",
+      "dependencies": "Definition 5, equation (7) and Mathlib's Matrix.circulant_apply.",
+      "hypotheses": "Both indices belong to Fin d and subtraction is modulo d.",
+      "nonvacuity": "A generator supported at zero realizes the identity, and generators supported at a single offset realize cyclic shifts.",
+      "quantifiers": "Equation (7) holds for every pair of indices and every modular shift. There exists one real generator v for each B.",
+      "scope_and_credit": "This is the circulant matrix class used by the four authors. Intersecting with the unistochastic class imposes the bistochastic constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real orthogonal matrices are allowed as complex unitaries. Zero entries and changes of phase are allowed.",
+      "clause": "unistochastic",
+      "conclusion": "Membership is equivalent to Definition 4, which gives bistochasticity explicitly.",
+      "definitions": "The matrix-valued map uses Matrix.of with the real entry ‖U i j‖ ^ 2. Equality of matrices enforces the full set of entrywise equalities.",
+      "dependencies": "Definitions 1 and 4, complex modulus, and Mathlib's Matrix.unitaryGroup.",
+      "hypotheses": "U ranges over the square complex unitary group. Unitary row and column normalization and nonnegative squared moduli imply bistochasticity.",
+      "nonvacuity": "The identity is a unitary realization of its squared-modulus matrix.",
+      "quantifiers": "There exists one complex unitary U whose squared moduli agree with B simultaneously at every entry.",
+      "scope_and_credit": "This is the full unistochastic class of the source in dimension d.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity realizes itself in each order. Coefficients are free to vanish.",
+      "clause": "doubly-circulant",
+      "conclusion": "A matrix in this image is circulant, unistochastic and has a circulant unitary realization, which is the content of Definition 6.",
+      "definitions": "The complex version of the circulant condition uses z(i−j). Its squared moduli form a real circulant with generator k ↦ ‖z k‖².",
+      "dependencies": "Definitions 4–6 and the entrywise squared-modulus map.",
+      "hypotheses": "Matrix.circulant z is required to belong to the full complex unitary group.",
+      "nonvacuity": "A cyclic permutation realizes itself and supplies an element of this set.",
+      "quantifiers": "One complex generator z defines the entire realizing unitary, and the same matrix must agree with B at every squared entry.",
+      "scope_and_credit": "The source's term doubly circulant refers to the circulant realization and its circulant squared-modulus matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive orders include Lemma 18's entire low-dimensional range and all higher orders. The counterexample order is 10.",
+      "clause": "all-orders-equality",
+      "conclusion": "The equality requires every B in that intersection to admit a circulant unitary lift. The reverse inclusion is a consequence of applying the squared-modulus map to the circulant generator.",
+      "definitions": "The left side is the intersection of the two matrix classes, and the right side is the image of circulant complex unitaries under squared moduli.",
+      "dependencies": "Conjecture 19 and Lemma 18 on p. 11 and the rephrasing in § V on p. 13. The pinned Lean result supplies the later refutation.",
+      "hypotheses": "For the lift direction, B is already both circulant and unistochastic. No bracelet premise or multiplicative assumption enters the statement.",
+      "nonvacuity": "The identity lies in both sets. In order ten the pinned counterexample lies strictly in the left-hand set and has no lift.",
+      "quantifiers": "For every positive d, set equality quantifies over all real d by d matrices.",
+      "scope_and_credit": "Rajchel-Mieldzioć, Korzekwa, Puchała and Życzkowski posed the conjecture in 2021. TrureTuring supplies the separately credited ten-dimensional disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9981aa9ac151730af00eef528f81d7fe2cffb52dc0544453a0a9a12d6c83a7d",
+  "repository": "lean4human/L4H-20261209-022631-3A19-CirculantUnitaryLiftConjecture19",
+  "reviewer_operation": "site-review-jeFBu3mLoaqgaT5U5VeY2cIypCPdH1mll5_D_-QRrkw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definitions 4–6 and equation (7) fix the three sets. Conjecture 19 on p. 11 states the full equality, immediately after the positive orders covered by Lemma 18. The p. 13 restatement asks for exactly the higher-order part: equal nonnegative moduli are equivalent to equal squared moduli. The bilingual publication statements, frozen manuscript and official Target.lean agree on these definitions, quantifiers and both directions. The other open questions in the paper impose different hypotheses or request different conclusions. The source gives no general solution in v1. The later pinned disproof negates the complete conjecture via one positive order.",
+  "source_digest": "88a1115790663c9146c4c0ee6da60238ec7b981aa7e829c1b81d399e56c380aa",
+  "target_id": "proposition"
+}
